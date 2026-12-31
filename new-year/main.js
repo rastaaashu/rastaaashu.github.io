@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {makeSashi,makeMoshi} from './characters.js';
-import {PHOTOS} from './photos.js';
+import {PHOTOS} from './photos.js?2';
 const $=s=>document.querySelector(s),B=document.body,Q=new URLSearchParams(location.search).get('t'),MID=Q?Date.now()+Q*1000:Date.UTC(2027,0,1),R=Math.random;
 const GAME=['tree','silly','market','bite','grad','cheek','hall','kiss'];
 const LETTER=[
@@ -50,7 +50,7 @@ const snowM=std(0xe9ecff,{emissive:0x2a2f70,emissiveIntensity:.35}),land=new THR
 /* clouds */
 function cloudGeo(n=7,w=.62){const P=[],M=[],I=[];let o=0;for(let i=0;i<n;i++){const a=i/(n-1)*2-1,r=.3+.17*(1-a*a)+R()*.06,g=new THREE.SphereGeometry(r,14,10),p=g.attributes.position,q=g.attributes.normal;for(let k=0;k<p.count;k++){P.push(p.getX(k)+a*w,p.getY(k)*.72-.24,p.getZ(k)+(i%2?.12:-.1));M.push(q.getX(k),q.getY(k),q.getZ(k))}for(const v of g.index.array)I.push(v+o);o+=p.count}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(M,3));G.setIndex(I);return G}
 const CG=[cloudGeo(),cloudGeo(),cloudGeo()],GAP=2.35,TOP=28*GAP,cl=[];
-for(let i=1;i<=28;i++){const last=i==28,m=new THREE.Mesh(CG[i%3],std(0xdfe3ff,{emissive:0x343a8c,emissiveIntensity:.5}));const bx=last?0:Math.sin(i*2.1)*1.35;m.position.set(bx,i*GAP,0);if(last)m.scale.set(2.7,1.5,1.8);sc.add(m);cl.push({m,i,bx,sway:!last&&i>7&&i%3==0?.75:0,lit:0,sq:0,hw:last?1.9:.98})}
+for(let i=1;i<=28;i++){const last=i==28,m=new THREE.Mesh(CG[i%3],std(0xdfe3ff,{emissive:0x343a8c,emissiveIntensity:.5}));const bx=last?0:Math.sin(i*2.1)*1.35;m.position.set(bx,i*GAP,last?-.25:-.62);if(last)m.scale.set(2.7,1.5,1.8);sc.add(m);cl.push({m,i,bx,sway:!last&&i>7&&i%3==0?.75:0,lit:0,sq:0,hw:last?1.9:.98})}
 /* the moon is the clock */
 const moon=new THREE.Group();moon.position.set(0,TOP+3.3,-7);sc.add(moon);glow(moon,0xffd9a0,17,0,0,-.4,.5);
 {const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.translate(512,512);const g=x.createRadialGradient(-120,-140,60,0,0,512);g.addColorStop(0,'#fffaf0');g.addColorStop(.75,'#ffeac4');g.addColorStop(1,'#f5cd92');x.fillStyle=g;x.beginPath();x.arc(0,0,508,0,7);x.fill();x.fillStyle='#e9bd8240';[[180,-220,70],[-250,120,95],[90,260,60],[-120,-290,40],[290,90,46]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});
@@ -84,7 +84,7 @@ const love=s=>{loveUntil=Math.max(loveUntil,T+s);if(!fall.length)[...GAME,'sashi
 function loveStep(dt){const y0=cam.position.y,on=T<loveUntil;for(let i=0;i<HN;i++){const h=hd3[i];if(h.on){h.y-=h.v*dt;h.a+=h.b*dt;if(h.y<y0-7){h.on=0;h.y=-99}}else if(on&&R()<dt*1.1){h.on=1;h.y=y0+5.5+R()*3}dm.position.set(h.x+Math.sin(h.a*.7)*.3,h.y,h.z);dm.rotation.set(Math.sin(h.a)*.5,h.a,Math.sin(h.a*.6)*.5);dm.scale.setScalar(h.s);dm.updateMatrix();HM.setMatrixAt(i,dm.matrix)}HM.instanceMatrix.needsUpdate=true;
  for(const f of fall){if(f.on){f.y-=f.v*dt;f.a+=dt;f.g.position.set(f.x+Math.sin(f.a*1.1)*.5,f.y,f.z);f.g.rotation.set(Math.sin(f.a*1.3)*.35,Math.sin(f.a*.9)*.5,Math.sin(f.a*1.1)*.35);if(f.y<y0-7){f.on=0;f.g.visible=false;f.w=R()*2}}else if(on&&(f.w-=dt)<0){f.on=1;f.y=y0+6;f.g.visible=true}}}
 /* photos to collect */
-const ph=[];GAME.forEach((k,j)=>{const c=cl[2+j*3],g=new THREE.Group(),r=ASP[k],h=r<1?.95:.72,w=h*r;add(g,new THREE.PlaneGeometry(w+.13,h+.26),bas(0xfff4e2,{side:2,toneMapped:false}),0,-.05,0);const t=tl.load(`img/${k}.webp`);t.colorSpace='srgb';add(g,new THREE.PlaneGeometry(w,h),bas(0xffffff,{map:t,toneMapped:false}),0,0,.015);glow(g,0xffc46b,2.7,0,0,-.1,.6);g.position.set(j%2?1.15:-1.15,c.i*GAP+1.75,.05);sc.add(g);ph.push({g,k,got:false});$('#slots').append(document.createElement('i'))});
+const ph=[];GAME.forEach((k,j)=>{const c=cl[2+j*3],g=new THREE.Group(),r=ASP[k],h=r<1?.95:.72,w=h*r;add(g,new THREE.PlaneGeometry(w+.13,h+.26),bas(0xfff4e2,{side:2,toneMapped:false}),0,-.05,0);const t=tl.load(`img/${k}.webp`);t.colorSpace='srgb';add(g,new THREE.PlaneGeometry(w,h),bas(0xffffff,{map:t,toneMapped:false}),0,0,.015);glow(g,0xffc46b,2.7,0,0,-.1,.6);g.position.set(j%2?1.15:-1.15,c.i*GAP+1.75,.25);sc.add(g);ph.push({g,k,got:false});$('#slots').append(document.createElement('i'))});
 for(let i=0;i<12;i++)$('#ticks').insertAdjacentHTML('beforeend',`<path d="M0-41V-35" stroke="#2a1c3d" stroke-width="${i%3?2.5:4.5}" stroke-linecap="round" transform="rotate(${i*30})"/>`);
 /* game */
 const G=-21,VJ=11.4,P={x:0,y:0,vy:0,tx:0,last:0,res:0};let prog=0,lastProg=-1;
@@ -131,7 +131,7 @@ const dist=x=>x/(Math.tan(cam.fov*Math.PI/360)*Math.min(cam.aspect,.8));
 let pt=performance.now(),slow=0,fr=0;
 function frame(now){requestAnimationFrame(frame);let el=Math.min(.25,(now-pt)/1e3);const dt=Math.min(.04,el);if(fr++>60&&now-pt>30&&now-pt<200){if(++slow>50&&dpr>1){dpr=Math.max(1,dpr-.35);slow=0;size()}}else slow=Math.max(0,slow-.3);pt=now;T+=el;
  if(stage=='game'){if(K.ArrowLeft||K.a)P.tx=Math.max(-2.15,P.tx-el*5);if(K.ArrowRight||K.d)P.tx=Math.min(2.15,P.tx+el*5);while(el>0&&stage=='game'){step(Math.min(el,.02));el-=.02}setClock();if(stage=='game')mSt=P.last>22?'wave':'idle'}
- for(const c of cl){if(c.sway)c.m.position.x=c.bx*.55+Math.sin(T*.9+c.i)*c.sway;c.sq=Math.max(0,c.sq-dt*3.2);const s=Math.sin(c.sq*Math.PI)*.22;c.m.position.y=c.i*GAP-s*.9;if(c.i<28)c.m.scale.set(1.12+s,1.12-s,1.12);if(c.lit){c.lit+=(.45-c.lit)*dt*2;c.m.material.emissive.setRGB(.25+c.lit*.75,.22+c.lit*.4,.4)}c.m.visible=Math.abs(c.m.position.y-cp.y)<12}
+ for(const c of cl){if(c.sway)c.m.position.x=c.bx*.55+Math.sin(T*.9+c.i)*c.sway;c.sq=Math.max(0,c.sq-dt*3.2);const s=Math.sin(c.sq*Math.PI)*.22;c.m.position.y=c.i*GAP-s*.9;if(c.i<28)c.m.scale.set(1.12+s,1.12-s,1.12);if(c.lit){c.lit+=(.45-c.lit)*dt*2;c.m.material.emissive.setRGB(.25+c.lit*.75,.22+c.lit*.4,.4)}c.m.visible=stage!='intro'&&Math.abs(c.m.position.y-cp.y)<12}
  for(const q of ph)if(!q.got){q.g.visible=Math.abs(q.g.position.y-cp.y)<12;q.g.rotation.y=Math.sin(T*1.4+q.g.position.y)*.35;q.g.rotation.z=Math.sin(T+q.g.position.y)*.08}
  const top=!['intro','load','game'].includes(stage);
  if(top){P.x+=(-.5-P.x)*Math.min(1,dt*3.2);P.y+=(TOP+.12-P.y)*Math.min(1,dt*9);mo.group.position.x+=(.5-mo.group.position.x)*Math.min(1,dt*3)}

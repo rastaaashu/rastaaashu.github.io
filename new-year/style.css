@@ -66,3 +66,7 @@ figure img,figure video{display:block;width:100%;height:auto;object-fit:cover;bo
 #mid b{font-weight:400;font-size:min(62vw,60vh);line-height:1;color:var(--gold);text-shadow:0 10px 80px #d9152f;animation:ten 1s both}
 @keyframes ten{0%{transform:scale(2.4);opacity:0}22%{transform:scale(1);opacity:1}75%{transform:scale(.96);opacity:1}100%{transform:scale(.5);opacity:0}}
 @media (max-height:620px){h1{font-size:64px}#line{min-height:3.6em;font-size:24px}#year{font-size:84px}}
+body:has(#mid.on) .scr,body:has(#mid.on) #gal{opacity:0!important}
+#end::before,#win::before{content:"";position:absolute;inset:0 0 38%;z-index:-1;background:linear-gradient(#0b0d2ce0 55%,#0b0d2c00)}
+#win::before{inset:0 0 52%;background:linear-gradient(#0b0d2cb8 60%,#0b0d2c00)}
+#end .top{background:none}
